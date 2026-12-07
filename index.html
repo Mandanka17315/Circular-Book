@@ -80,6 +80,7 @@ body.sb-mini .sidebar{width:var(--sb-mini)}
 body.sb-mini .shell{margin-left:var(--sb-mini)}
 body.sb-mini .sb-name,body.sb-mini .sidenav .lbl,body.sb-mini .sb-label,body.sb-mini .sb-count,body.sb-mini .sb-credit{opacity:0;pointer-events:none;width:0;overflow:hidden}
 body.sb-mini .sb-label{height:14px;padding:0}
+body.sb-mini #pendCount:not(.hidden){opacity:1;width:auto;position:absolute;top:6px;right:10px;padding:0 5px;font-size:9.5px;background:var(--amber);color:#fff}
 body.sb-mini .sidenav button{justify-content:center;padding:0;gap:0}
 body.sb-mini .sb-foot{justify-content:center}
 body.sb-mini .sb-collapse svg{transform:rotate(180deg)}
@@ -129,18 +130,6 @@ main.wide{max-width:1440px}
 .page-head h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.025em;color:var(--ink-strong);line-height:1.2}
 .page-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
 .ph-actions{display:flex;gap:10px}
-
-/* ---------- KPI cards ---------- */
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
-.kpi{position:relative;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--sh-sm);display:flex;align-items:flex-start;gap:14px;text-align:left;overflow:hidden}
-button.kpi{cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
-button.kpi:hover{border-color:var(--blue-line);box-shadow:var(--sh-md);transform:translateY(-1px)}
-.kpi .ki{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none}
-.kpi .kb{min-width:0;flex:1}.kpi .kl,.kpi .kv2,.kpi .ks{display:block}
-.kpi .kl{font-size:12.5px;color:var(--muted);font-weight:500}
-.kpi .kv2{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink-strong);line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
-.kpi .ks{font-size:11.5px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ki.blue{background:#EFF4FF;color:var(--blue)} .ki.navy{background:#EEF2FF;color:var(--navy)} .ki.green{background:var(--green-soft);color:var(--green)} .ki.amber{background:var(--amber-soft);color:var(--amber)}
 
 /* ---------- Search + filters ---------- */
 .searchcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--sh-sm);padding:12px}
@@ -244,6 +233,21 @@ label.f .warn{font-weight:500;color:var(--amber-ink);font-size:12px;display:flex
 @keyframes sh{to{background-position:-200% 0}}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 #browse > *{animation:fade .22s var(--ease)}
+
+/* Main page: elegant main-folder cards */
+.tiles.root{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.tiles.root .tile{padding:22px;gap:18px;border-radius:var(--radius-lg);overflow:hidden}
+.tiles.root .tile::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--blue),#60A5FA);opacity:0;transition:opacity .18s}
+.tiles.root .tile:hover::before{opacity:1}
+.tiles.root .ficn{width:52px;height:52px;border-radius:14px}
+.tiles.root .ficn svg{width:24px;height:24px}
+.tiles.root .nm{font-size:16px;letter-spacing:-.01em}
+.tiles.root .ct{font-size:13px;margin-top:4px}
+.tile .lt{font-size:12px;color:var(--faint);margin-top:2px}
+#pending .tag{display:none}
+#pending .empty.done-all::before{background-color:var(--green-soft);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E")}
+#pending > *{animation:fade .22s var(--ease)}
+.sidenav button.on .sb-count{background:rgba(217,119,6,.25)}
 
 /* ---------- Upload ---------- */
 .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--sh-sm);overflow:hidden}
@@ -386,7 +390,6 @@ code{background:var(--hover);border:1px solid var(--border);border-radius:6px;pa
 .gbtn:hover{background:var(--bg);box-shadow:var(--sh-md);border-color:#B6C2D2}
 
 /* ---------- Responsive ---------- */
-@media(max-width:1180px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1100px) and (min-width:900px){.upgrid.has-prev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:899px){
   /* Sidebar turns into a bottom tab bar */
@@ -399,6 +402,12 @@ code{background:var(--hover);border:1px solid var(--border);border-radius:6px;pa
   .sidenav button.on{background:var(--blue-soft);color:var(--blue)}
   .sidenav button.on::before{display:none}
   .sidenav button.on svg{color:var(--blue)}
+  .sidenav button{position:relative}
+  .sidenav .sb-count,body.sb-mini .sidenav .sb-count{position:absolute;top:5px;left:calc(50% + 6px);margin:0;opacity:1;width:auto;background:var(--amber);color:#fff;font-size:10px;padding:0 6px;line-height:16px}
+  .sidenav button.on .sb-count{background:var(--amber)}
+  .tiles.root{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tiles.root .tile{padding:16px;gap:14px}
+  .tiles.root .ficn{width:44px;height:44px}
   .shell,body.sb-mini .shell{margin-left:0}
   .brand{display:block}
   .htitle{display:none}
@@ -415,10 +424,6 @@ code{background:var(--hover);border:1px solid var(--border);border-radius:6px;pa
   .page-head{margin-bottom:16px}
   .page-head h2{font-size:20px}
   .ph-actions{display:none}
-  .kpis{gap:10px;margin-bottom:16px}
-  .kpi{padding:12px;gap:10px}
-  .kpi .ki{width:34px;height:34px}
-  .kpi .kv2{font-size:20px}
   .pblock{padding:18px 16px}
   .pfoot{padding:16px}
 }
@@ -431,7 +436,6 @@ code{background:var(--hover);border:1px solid var(--border);border-radius:6px;pa
   .fbtn .lbl{display:none}
   .fbtn{padding:0 13px}
   .searchcard{padding:10px}
-  .kpi .ks{display:none}
   .kv{grid-template-columns:110px 1fr}
   .sheet{padding:20px}
   .list.grid{grid-template-columns:minmax(0,1fr)}
@@ -486,9 +490,9 @@ code{background:var(--hover);border:1px solid var(--border);border-radius:6px;pa
     <nav class="sidenav" aria-label="Main">
       <div class="sb-label sb-only">Workspace</div>
       <button id="navBrowse" class="on" title="Circulars"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lbl">Circulars</span></button>
+      <button id="navPending" title="Insufficient Detail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v3M12 18h.01"/></svg><span class="lbl">Insufficient Detail</span><span class="sb-count hidden" id="pendCount"></span></button>
       <button id="navUpload" title="Upload"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span class="lbl">Upload</span></button>
       <div class="sb-label sb-only">Quick actions</div>
-      <button class="sb-only" data-sb="needs" title="Details needed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span class="lbl">Details needed</span><span class="sb-count hidden" id="sbNeeds"></span></button>
       <button class="sb-only" data-sb="refresh" title="Refresh list now"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span class="lbl">Refresh list</span></button>
       <button class="sb-only" data-sb="opendrive" title="Open folder in Google Drive"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="lbl">Open in Google Drive</span></button>
     </nav>
@@ -509,7 +513,7 @@ code{background:var(--hover);border:1px solid var(--border);border-radius:6px;pa
     <div class="menu hidden" id="menu">
       <div class="who" id="menuWho"></div>
       <button data-act="refresh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Refresh list now</button>
-      <button data-act="needs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Details needed</button>
+      <button data-act="needs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Insufficient Detail</button>
       <button data-act="opendrive"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open folder in Google Drive</button>
       <div class="sep"></div>
       <button data-act="root"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg>Change circular folder</button>
@@ -523,10 +527,9 @@ code{background:var(--hover);border:1px solid var(--border);border-radius:6px;pa
     <!-- Page 1: folders + search -->
     <section id="pageBrowse">
       <div class="page-head">
-        <div><h2>Circulars</h2><p>Browse folders, or search by content, number, date, file or folder.</p></div>
+        <div><h2>Main folders</h2><p>Open a folder, or search by content, number, date, file or folder.</p></div>
         <div class="ph-actions"><button class="btn" data-goto="upload"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Upload circular</button></div>
       </div>
-      <div class="kpis" id="kpis"></div>
       <div class="searchcard">
       <div class="searchrow">
         <div class="search">
@@ -543,13 +546,29 @@ code{background:var(--hover);border:1px solid var(--border);border-radius:6px;pa
         <label class="f">Date to<input id="fTo" type="date"></label>
         <label class="f">Sort by<select id="fSort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="num">Circular number</option></select></label>
         <div class="actions">
-          <label class="check"><input type="checkbox" id="fNeeds"> Only "details needed"</label>
+          <label class="check hidden"><input type="checkbox" id="fNeeds"> Only "details needed"</label><span></span>
           <button class="btn ghost small" id="fClear">Clear filters</button>
         </div>
       </div>
       </div>
       <div id="notice"></div>
       <div id="browse"></div>
+    </section>
+
+    <!-- Page 3: circulars whose details are not filled in yet -->
+    <section id="pagePending" class="hidden">
+      <div class="page-head">
+        <div><h2>Insufficient Detail</h2><p>Circulars already in Drive whose date or number was only guessed from the file name. Open one, check it and tap <b>Save details</b>: it then moves to the main folders.</p></div>
+      </div>
+      <div class="searchcard">
+        <div class="searchrow">
+          <div class="search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="pq" type="search" placeholder="Search these circulars" autocomplete="off">
+          </div>
+        </div>
+      </div>
+      <div id="pending"></div>
     </section>
 
     <!-- Page 2: upload -->
@@ -625,7 +644,7 @@ const CONFIG = {
   ROOT_LINK: "https://drive.google.com/drive/folders/1gfss_dQq4kbq_ZxYs5C0IddHIFEhPhWT",
 };
 
-const APP_VERSION = "4 Dec 2026 (v12, new design)";
+const APP_VERSION = "7 Dec 2026 (v13)";
 const SCOPE = "https://www.googleapis.com/auth/drive";
 // Any unexpected error shows up on screen instead of a button silently doing nothing.
 window.addEventListener("error", e => { try { toast("Something went wrong: " + (e.message || "unknown error"), 6000); } catch (x) {} });
@@ -950,10 +969,13 @@ async function refresh(opts = {}) {
 /* ---------- search + folder browsing ---------- */
 const isSearching = () => !!(S.q.trim() || S.f.folder || S.f.sub || S.f.num.trim() || S.f.from || S.f.to || S.f.needs);
 function filterCount() { const f = S.f; return [f.folder, f.sub, f.num.trim(), f.from, f.to, f.needs].filter(Boolean).length; }
-function search() {
+// Main page lists only circulars with complete details; the others are on the "Insufficient Detail" tab.
+const browseList = () => S.circulars.filter(c => !c.needsDetails);
+const pendingList = () => S.circulars.filter(c => c.needsDetails);
+function search(list = browseList()) {
   const words = lc(S.q).split(/\s+/).filter(Boolean);
   const needle = normNum(S.f.num);
-  const hits = S.circulars.filter(c => {
+  const hits = list.filter(c => {
     if (S.f.folder && lc(c.folder) !== lc(S.f.folder)) return false;
     if (S.f.sub && lc(c.subfolder) !== lc(S.f.sub)) return false;
     if (S.f.needs && !c.needsDetails) return false;
@@ -985,11 +1007,12 @@ function folderIdAt(path) {
   return id;
 }
 function childFolders(path) {
-  const counts = new Map(); // lc name -> {name,count}
-  for (const c of S.circulars) {
+  const counts = new Map(); // lc name -> {name,count,latest}
+  for (const c of browseList()) {
     const loc = locOf(c);
     if (loc.length > path.length && startsWithPath(loc, path)) {
-      const k = lc(loc[path.length]); const e = counts.get(k) || { name: loc[path.length], count: 0 }; e.count++; counts.set(k, e);
+      const k = lc(loc[path.length]); const e = counts.get(k) || { name: loc[path.length], count: 0, latest: "" }; e.count++;
+      if ((c.circularDate || "") > e.latest) e.latest = c.circularDate; counts.set(k, e);
     }
   }
   const pid = folderIdAt(path); // also show empty folders
@@ -998,7 +1021,7 @@ function childFolders(path) {
 }
 function filesAt(path) {
   if (!path.length) return [];
-  return sortCirculars(S.circulars.filter(c => { const l = locOf(c); return l.length === path.length && startsWithPath(l, path); }));
+  return sortCirculars(browseList().filter(c => { const l = locOf(c); return l.length === path.length && startsWithPath(l, path); }));
 }
 
 /* ---------- rendering ---------- */
@@ -1040,8 +1063,9 @@ function renderBrowse() {
     return;
   }
   if (isSearching()) {
-    const hits = search(); const max = 300;
+    const hits = search(); const max = 300; const more = search(pendingList()).length;
     el.innerHTML = `<div class="sec">${hits.length} circular${hits.length === 1 ? "" : "s"} found</div>` +
+      (more ? `<div class="info" style="margin:0 0 12px"><span>${more} more match${more === 1 ? "es" : ""} in <b>Insufficient Detail</b> (details not filled in yet).</span><button class="chip" data-goto="pending">Open</button></div>` : "") +
       (hits.length ? `<div class="list ${S.view === "tile" ? "grid" : ""}">${hits.slice(0, max).map(c => circCard(c, true)).join("")}</div>` +
         (hits.length > max ? `<div class="empty" style="margin-top:8px">Showing the first ${max}. Type more words to narrow it down.</div>` : "")
         : `<div class="empty">Nothing matches. Try fewer words or clear the filters.</div>`);
@@ -1056,7 +1080,7 @@ function renderBrowse() {
     h += `<div class="sec">${path.length ? "Subfolders" : "Folders"}</div>`;
     const cnt = k => `${k.count} circular${k.count === 1 ? "" : "s"}`;
     h += S.view === "tile"
-      ? `<div class="tiles">${kids.map(k => `<button class="tile" data-open="${esc(k.name)}"><div class="ficn" style="background:${hashColor(k.name)}">${ICON.folder}</div><div><div class="nm">${esc(k.name)}</div><div class="ct">${cnt(k)}</div></div></button>`).join("")}</div>`
+      ? `<div class="tiles${path.length ? "" : " root"}">${kids.map(k => `<button class="tile" data-open="${esc(k.name)}"><div class="ficn" style="background:${hashColor(k.name)}">${ICON.folder}</div><div><div class="nm">${esc(k.name)}</div><div class="ct">${cnt(k)}</div>${!path.length && k.latest ? `<div class="lt">Latest ${esc(fmtDate(k.latest))}</div>` : ""}</div></button>`).join("")}</div>`
       : `<div class="rows">${kids.map(k => `<button class="row" data-open="${esc(k.name)}"><div class="ficn" style="background:${hashColor(k.name)}">${ICON.folder}</div><div class="nm">${esc(k.name)}</div><div class="ct">${cnt(k)}</div></button>`).join("")}</div>`;
   }
   if (files.length) {
@@ -1218,15 +1242,15 @@ function renderDuplicates(dups) {
       <div class="dw">${why.map(w => `<span class="${w === "Same number" ? "hot" : ""}">${w}</span>`).join("")}</div></button>`).join("") +
     (dups.length > max ? `<div class="dmore">and ${dups.length - max} more. Type more of the number or content to narrow it down.</div>` : "");
 }
-function renderAll() { renderStatus(); renderNotice(); renderFilters(); renderBrowse(); renderUploadLists(); }
+function renderAll() { renderStatus(); renderNotice(); renderFilters(); renderBrowse(); renderPending(); renderUploadLists(); }
 function showScreen(which) {
   for (const id of ["setup", "signin", "app"]) $("#" + id).classList.toggle("hidden", id !== which);
 }
 function setPage(p) {
   S.page = p;
-  $("#pageBrowse").classList.toggle("hidden", p !== "browse"); $("#pageUpload").classList.toggle("hidden", p !== "upload");
+  $("#pageBrowse").classList.toggle("hidden", p !== "browse"); $("#pageUpload").classList.toggle("hidden", p !== "upload"); $("#pagePending").classList.toggle("hidden", p !== "pending");
   $("main").classList.toggle("wide", p === "upload" && !!PV.kind);
-  $("#navBrowse").classList.toggle("on", p === "browse"); $("#navUpload").classList.toggle("on", p === "upload");
+  $("#navBrowse").classList.toggle("on", p === "browse"); $("#navUpload").classList.toggle("on", p === "upload"); $("#navPending").classList.toggle("on", p === "pending");
   window.scrollTo(0, 0);
 }
 
@@ -1636,7 +1660,7 @@ function bind() {
     const a = e.target.closest("[data-act]"); if (!a) return; $("#menu").classList.add("hidden");
     const act = a.dataset.act;
     if (act === "refresh") { try { if (S.loading) { toast("Already updating the list…"); return; } await ensureSignedIn(); refresh(); toast("Updating the list from Google Drive…"); } catch (er) { toast(er.message, 5000); } }
-    if (act === "needs") { setPage("browse"); S.f.needs = true; $("#fNeeds").checked = true; $("#filters").classList.remove("hidden"); renderFilters(); renderBrowse(); }
+    if (act === "needs") { setPage("pending"); renderPending(); }
     if (act === "opendrive") window.open("https://drive.google.com/drive/folders/" + encodeURIComponent(S.rootId), "_blank", "noopener");
     if (act === "cid") openSetup();
     if (act === "root") changeRoot();
@@ -1648,6 +1672,7 @@ function bind() {
   // Pages
   $("#navBrowse").addEventListener("click", () => setPage("browse"));
   $("#navUpload").addEventListener("click", () => { setPage("upload"); renderUploadLists(); });
+  $("#navPending").addEventListener("click", () => { setPage("pending"); renderPending(); });
   // Search + filters
   let qt; $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; renderBrowse(); }, 120); });
   $("#fbtn").addEventListener("click", () => $("#filters").classList.toggle("hidden"));
@@ -1672,6 +1697,14 @@ function bind() {
     const more = t.closest("[data-more]"); if (more) { const c = byId(more.dataset.more); if (c) showDetails(c); return; }
     const card = t.closest(".circ"); if (card) { const c = byId(card.dataset.id); if (c) viewCircular(c); }
   });
+  // "Insufficient Detail" tab: same actions as on the main page (tap = preview with Edit details open).
+  $("#pending").addEventListener("click", e => {
+    const t = e.target;
+    const dl = t.closest("[data-dl]"); if (dl) { const c = byId(dl.dataset.dl); if (c) downloadCircular(c); return; }
+    const more = t.closest("[data-more]"); if (more) { const c = byId(more.dataset.more); if (c) showDetails(c); return; }
+    const card = t.closest(".circ"); if (card) { const c = byId(card.dataset.id); if (c) viewCircular(c); }
+  });
+  let pt; $("#pq").addEventListener("input", () => { clearTimeout(pt); pt = setTimeout(renderPending, 120); });
   // Upload form
   const drop = $("#drop");
   $("#uFile").addEventListener("change", e => setFile(e.target.files[0]));
@@ -1727,37 +1760,32 @@ function start() {
   showScreen("app"); renderAll();
   if (hasToken()) refresh();
 }
-/* ---------- UI shell (presentation only): sidebar, header title, KPI cards, table header ----------
+/* ---------- UI shell (presentation only): sidebar, header title, Insufficient Detail tab, table header ----------
    Added with the v12 redesign. It only reads S and reuses the existing actions; it changes no data. */
 const AVATAR_ICON = $("#avatar").innerHTML;
-const KICON = {
-  doc: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
-  folder: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
-  cal: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
-  warn: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
-};
-function renderKpis() {
-  const el = $("#kpis"); if (!el) return;
-  const total = S.circulars.length, folders = Object.keys(S.folders).length;
-  const ym = todayIso().slice(0, 7); let month = 0, needs = 0, latest = "";
-  for (const c of S.circulars) {
-    const d = c.circularDate || "";
-    if (d.slice(0, 7) === ym) month++;
-    if (c.needsDetails) needs++;
-    if (d > latest) latest = d;
+function renderPending() {
+  const el = $("#pending"); if (!el) return;
+  const all = pendingList();
+  const n = $("#pendCount"); n.textContent = all.length.toLocaleString("en-IN"); n.classList.toggle("hidden", !all.length);
+  const words = lc($("#pq").value).split(/\s+/).filter(Boolean);
+  const hits = sortCirculars(!words.length ? all : all.filter(c => {
+    const hay = lc([c.content, c.circularNumber, c.fileName, c.folder, c.subfolder, c.circularDate, fmtDate(c.circularDate)].join(" | "));
+    return words.every(w => hay.includes(w));
+  }));
+  const max = 500;
+  if (!all.length) {
+    el.innerHTML = S.loading && !S.circulars.length ? `<div class="list">${'<div class="skel"></div>'.repeat(4)}</div>`
+      : `<div class="empty done-all">Every circular has its date, number and content. Nothing to fill in.</div>`;
+  } else {
+    el.innerHTML = `<div class="sec">${words.length ? hits.length + " of " : ""}${all.length} circular${all.length === 1 ? "" : "s"} need details</div>` +
+      (hits.length ? `<div class="list">${hits.slice(0, max).map(c => circCard(c, true)).join("")}</div>` +
+        (hits.length > max ? `<div class="empty" style="margin-top:8px">Showing the first ${max}. Type more words to narrow it down.</div>` : "")
+        : `<div class="empty">Nothing matches. Try fewer words.</div>`);
   }
-  const n = v => v.toLocaleString("en-IN");
-  const card = (tag, cls, icon, label, value, sub, attr = "") =>
-    `<${tag} class="kpi" ${attr}><span class="ki ${cls}">${icon}</span><span class="kb"><span class="kl">${label}</span><span class="kv2">${value}</span><span class="ks">${sub}</span></span></${tag}>`;
-  el.innerHTML =
-    card("div", "blue", KICON.doc, "Total circulars", n(total), latest ? "Latest dated " + esc(fmtDate(latest)) : "In your Drive folder") +
-    card("div", "navy", KICON.folder, "Folders", n(folders), "Including subfolders") +
-    card("div", "green", KICON.cal, "This month", n(month), "Dated " + MONTHS[+ym.slice(5, 7) - 1] + " " + ym.slice(0, 4)) +
-    card("button", "amber", KICON.warn, "Details needed", n(needs), needs ? "Tap to review" : "All details complete", 'type="button" data-kpi="needs" title="Show circulars that need details"');
-  const sb = $("#sbNeeds"); sb.textContent = n(needs); sb.classList.toggle("hidden", !needs);
+  addListHeads();
 }
 function addListHeads() {
-  for (const l of document.querySelectorAll("#browse .list:not(.grid)")) {
+  for (const l of document.querySelectorAll("#browse .list:not(.grid), #pending .list:not(.grid)")) {
     if (!l.querySelector(".circ") || l.querySelector(".lhead")) continue;
     l.insertAdjacentHTML("afterbegin", `<div class="lhead"><span></span><span>Circular</span><span>Date</span><span>Number</span><span>Actions</span></div>`);
   }
@@ -1769,16 +1797,15 @@ function bindShell() {
   // Sidebar quick actions and the "Details needed" card run the menu's own actions, so they behave exactly the same.
   const runMenu = act => { const m = $(`#menu [data-act="${act}"]`); if (m) m.click(); };
   $("#sidebar").addEventListener("click", e => { const b = e.target.closest("[data-sb]"); if (b) runMenu(b.dataset.sb); });
-  $("#kpis").addEventListener("click", e => { if (e.target.closest('[data-kpi="needs"]')) runMenu("needs"); });
-  document.addEventListener("click", e => { if (e.target.closest('[data-goto="upload"]')) $("#navUpload").click(); });
+  document.addEventListener("click", e => { const g = e.target.closest("[data-goto]"); if (g) $(g.dataset.goto === "upload" ? "#navUpload" : "#navPending").click(); });
   // Header title follows the page.
-  new MutationObserver(() => { $("#hTitle").textContent = $("#pageUpload").classList.contains("hidden") ? "Circulars" : "Upload a circular"; })
-    .observe($("#pageUpload"), { attributes: true, attributeFilter: ["class"] });
+  const title = new MutationObserver(() => { $("#hTitle").textContent = { upload: "Upload a circular", pending: "Insufficient Detail" }[S.page] || "Circulars"; });
+  for (const id of ["#pageUpload", "#pagePending"]) title.observe($(id), { attributes: true, attributeFilter: ["class"] });
   // Avatar shows the first letter of the signed-in Google account.
   new MutationObserver(() => { const a = $("#avatar"); if (S.email) a.textContent = S.email[0]; else if (a.textContent) a.innerHTML = AVATAR_ICON; })
     .observe($("#menuWho"), { childList: true, characterData: true, subtree: true });
   // After each list render: refresh the KPI cards and add the column header to table-style lists.
-  new MutationObserver(() => { renderKpis(); addListHeads(); }).observe($("#browse"), { childList: true });
+  new MutationObserver(() => addListHeads()).observe($("#browse"), { childList: true });
   // Esc closes the menu or the top-most window (same as tapping outside it).
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
